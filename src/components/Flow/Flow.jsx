@@ -7,18 +7,22 @@ import {
   ReactFlow,
   useReactFlow,
 } from "@xyflow/react";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import CustomNodeGW1 from "./CustomNodes/CustomNodeGW1";
 import CustomNodeGW2 from "./CustomNodes/CustomNodeGW2";
 import CustomEdgesDelete from "./CustomEdges/CustomEdgesDelete/CustomEdgesDelete";
 
 const Flow = () => {
+
+const [rule, setRule] = useState('');
+
+
   const nodeTypes = {
     CustomNodeGW1: (props) => (
-      <CustomNodeGW1 {...props} nodes={nodes} setNodes={setNodes} />
+      <CustomNodeGW1 {...props} nodes={nodes} setNodes={setNodes} rule={rule} setRule={setRule}/>
     ),
     CustomNodeGW2: (props) => (
-      <CustomNodeGW2 {...props} nodes={nodes} setNodes={setNodes} />
+      <CustomNodeGW2 {...props} nodes={nodes} setNodes={setNodes}/>
     ),
   };
   const edgeTypes = {
@@ -27,23 +31,24 @@ const Flow = () => {
     ),
   };
 
+
+
+
   const initialNodes = [
     {
       id: "n1",
       data: { label: "Node 1" },
       position: { x: 50, y: 0 },
+      color: '',
+      rule: '',
       type: "CustomNodeGW1",
     },
     {
       id: "n2",
       data: { label: "Node 2" },
       position: { x: 50, y: 100 },
-      type: "CustomNodeGW2",
-    },
-    {
-      id: "n3",
-      data: { label: "Node 3" },
-      position: { x: 50, y: 300 },
+      color: '',
+      rule: '',
       type: "CustomNodeGW2",
     },
   ];
@@ -78,6 +83,8 @@ const Flow = () => {
       id: `n${nodes.length + 1}`,
       data: { label: `Node${nodes.length + 1}` },
       position: { x: Math.random() * 200, y: Math.random() * 200 },
+      color: '',
+      rule: rule,
       type: "CustomNodeGW1",
     };
     setNodes([...nodes, newNode]);
@@ -87,6 +94,8 @@ const Flow = () => {
       id: `n${nodes.length + 1}`,
       data: { label: `Node${nodes.length + 1}` },
       position: { x: Math.random() * 200, y: Math.random() * 200 },
+      color: '',
+      rule: rule,
       type: "CustomNodeGW2",
     };
     setNodes([...nodes, newNode]);
@@ -96,6 +105,10 @@ const Flow = () => {
     console.log(count);
   }
 
+  useEffect(() => {
+    console.log(nodes);
+    
+  })
 
   return (
     <div className="w-[50vw] h-[70vh] bg-white">

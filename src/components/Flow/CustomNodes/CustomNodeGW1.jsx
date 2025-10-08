@@ -2,9 +2,8 @@ import { Handle, Position } from "@xyflow/react";
 import db from "../../../../db.json";
 import { useEffect, useState } from "react";
 
-const CustomNodeGW1 = ({ id, nodes, setNodes }) => {
+const CustomNodeGW1 = ({ id, nodes, setNodes, rule, setRule}) => {
   const data = db.nodes;
-  const [rule, setRule] = useState(data[0].ruleId || "");
 
   const handleDelete = () => {
     setNodes(nodes.filter((item) => item.id !== id));
@@ -13,10 +12,13 @@ const CustomNodeGW1 = ({ id, nodes, setNodes }) => {
     setRule(e.target.value);
   };
 
-useEffect(() => {
-  console.log(rule);
+// useEffect(() => {
   
-})
+// // setNode({...node, rule: rule})
+// // console.log(node);
+
+  
+// }, [rule])
 
   return (
     <div className="custom-node">
