@@ -5,6 +5,7 @@ import {
   Background,
   Controls,
   ReactFlow,
+  useReactFlow,
 } from "@xyflow/react";
 import { useCallback, useState } from "react";
 import CustomNodeGW1 from "./CustomNodes/CustomNodeGW1";
@@ -12,20 +13,19 @@ import CustomNodeGW2 from "./CustomNodes/CustomNodeGW2";
 import CustomEdgesDelete from "./CustomEdges/CustomEdgesDelete/CustomEdgesDelete";
 
 const Flow = () => {
-
-    const nodeTypes = {
-        CustomNodeGW1: (props) => (
-          <CustomNodeGW1 {...props} nodes={nodes} setNodes={setNodes} />
-        ),
-        CustomNodeGW2: (props) => (
-          <CustomNodeGW2 {...props} nodes={nodes} setNodes={setNodes} />
-        )
-    }
-const edgeTypes = {
-  CustomEdgesDelete: (props) => (
-    <CustomEdgesDelete {...props} edges={edges} setEdges={setEdges} />
-  ),
-};
+  const nodeTypes = {
+    CustomNodeGW1: (props) => (
+      <CustomNodeGW1 {...props} nodes={nodes} setNodes={setNodes} />
+    ),
+    CustomNodeGW2: (props) => (
+      <CustomNodeGW2 {...props} nodes={nodes} setNodes={setNodes} />
+    ),
+  };
+  const edgeTypes = {
+    CustomEdgesDelete: (props) => (
+      <CustomEdgesDelete {...props} edges={edges} setEdges={setEdges} />
+    ),
+  };
 
   const initialNodes = [
     {
@@ -47,10 +47,13 @@ const edgeTypes = {
       type: "CustomNodeGW2",
     },
   ];
-  const initialEdges = [{ id: "n1-n2", type: "CustomEdgesDelete", label: "t/f" }];
+  const initialEdges = [
+    { id: "n1-n2", type: "CustomEdgesDelete", label: "t/f" },
+  ];
 
   const [nodes, setNodes] = useState(initialNodes);
   const [edges, setEdges] = useState(initialEdges);
+  const reactFlow = useReactFlow();
 
   const onNodesChange = useCallback(
     (changes) =>
@@ -65,46 +68,52 @@ const edgeTypes = {
   );
 
   const onConnect = useCallback((params) =>
-    setEdges((edges) => addEdge({...params, type: 'CustomEdgesDelete'}, edges))
+    setEdges((edges) =>
+      addEdge({ ...params, type: "CustomEdgesDelete" }, edges)
+    )
   );
-
 
   const addNodeGW1 = () => {
     let newNode = {
       id: `n${nodes.length + 1}`,
-      data: {label: `Node${nodes.length + 1}`},
-      position: {x: Math.random()*200, y: Math.random()*200},
-      type: 'CustomNodeGW1'
-    }
-    setNodes([...nodes, newNode])
-  }
-    const addNodeGW2 = () => {
+      data: { label: `Node${nodes.length + 1}` },
+      position: { x: Math.random() * 200, y: Math.random() * 200 },
+      type: "CustomNodeGW1",
+    };
+    setNodes([...nodes, newNode]);
+  };
+  const addNodeGW2 = () => {
     let newNode = {
       id: `n${nodes.length + 1}`,
-      data: {label: `Node${nodes.length + 1}`},
-      position: {x: Math.random()*200, y: Math.random()*200},
-      type: 'CustomNodeGW2'
-    }
-    setNodes([...nodes, newNode])
+      data: { label: `Node${nodes.length + 1}` },
+      position: { x: Math.random() * 200, y: Math.random() * 200 },
+      type: "CustomNodeGW2",
+    };
+    setNodes([...nodes, newNode]);
+  };
+  const countNodes = () => {
+    let count = reactFlow.getNodes().length
+    console.log(count);
   }
+
 
   return (
     <div className="w-[50vw] h-[70vh] bg-white">
       <button onClick={addNodeGW1}>create node GW1</button>
       <button onClick={addNodeGW2}>create node GW2</button>
-      <ReactFlow
-        nodes={nodes}
-        edges={edges}
-        onNodesChange={onNodesChange}
-        onEdgesChange={onEdgesChange}
-        onConnect={onConnect}
-        nodeTypes={nodeTypes}
-        edgeTypes={edgeTypes}
-      >
-        <Background />
-        <Controls />
-        
-      </ReactFlow>
+      <button onClick={countNodes}>number of nodes</button>
+        <ReactFlow
+          nodes={nodes}
+          edges={edges}
+          onNodesChange={onNodesChange}
+          onEdgesChange={onEdgesChange}
+          onConnect={onConnect}
+          nodeTypes={nodeTypes}
+          edgeTypes={edgeTypes}
+        >
+          <Background />
+          <Controls />
+        </ReactFlow>
     </div>
   );
 };

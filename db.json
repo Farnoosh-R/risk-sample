@@ -1,0 +1,8 @@
+{
+    "nodes": [
+        {"id": "node1", "ruleId": "rule1", "color": "red"},
+        {"id": "node2", "ruleId": "rule2", "color": "green"},
+        {"id": "node3", "ruleId": "rule3", "color": "blue"},
+        {"id": "node4", "ruleId": "rule4", "color": "red"}
+    ]
+}
