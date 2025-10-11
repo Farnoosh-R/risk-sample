@@ -1,70 +1,97 @@
 import { Handle, Position } from "@xyflow/react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import db from "../../../../db.json";
 
 const CustomNodeGW2 = ({ id, nodes, setNodes }) => {
   const data = db.nodes
-  // console.log(data[0].ruleId);
+  const currentNode = nodes.find((item) => item.id === id)
+  const currentRule = currentNode?.rule || ''
+  const currentColors = currentNode?.colors ?? {red: 0, yellow:0}
+  const green = 100 - ((Number(currentColors.red) || 0) + (Number(currentColors.yellow) || 0));
+
+//   const ref = useRef()
   
-
-  const [node, setNode] = useState(null);
-  const [rule, setRule] = useState(data[0].ruleId || ''  )
-  const [colorNum, setColorNum] = useState({
-    red: 0,
-    yellow: 0,
-    green: "",
-  });
-
+//  useEffect(() => {
+//    if(ref.current){
+//     ref.current.focus();
+//    }
+//  }, [])
+  
+  
+  
+  
   const handleDelete = () => {
     setNodes(nodes.filter((item) => item.id !== id));
   };
 
-  const handleChange = (e) => {
-    const cappedNum = Math.round(Math.min(100, Math.max(1, e.target.value)));
-    setColorNum((prev) => {
-      const update = { ...prev, [e.target.name]: cappedNum };
-      const calcGreen = 100 - (update.red + update.yellow);
-      return { ...update, green: calcGreen };
-    });
+  const handleChangeColor = (e) => {
+        
+        setNodes((prev) => 
+      prev.map((item) => {
+        if (item.id !== id) return item;
+        return {...item, colors: {...item.colors, [e.target.name]: e.target.value}}
+        // const updatedColor = {...item.colors, [e.target.name]: cappedNum}
+        // updatedColor.green = 100 - (Number(updatedColor.red) + Number(updatedColor.yellow));
+        // return {...item, colors: updatedColor}
+      })
+    )
   };
 
-  const handleChangeRule = (e) => {
-    setRule(e.target.value)
+  const handleBlurColor = (e) => {
+
+    const cappedNum = isNaN(e.target.value) ? 0 : Math.round(Math.min(100, Math.max(0, Number(e.target.value))));
+     
+    setNodes((prev) => 
+    prev.map((item) => 
+    item.id === id ? {...item, colors: {...item.colors, [e.target.name]: cappedNum}} : item
+    )
+    )
   }
 
-  useEffect(() => {
-    console.log(colorNum);
-    console.log('my rule:' + rule);
-    
-  }, [rule]);
+  const handleChangeRule = (e) => {
+    setNodes(nodes.map((item) => 
+      item.id === id ? {...item, rule: e.target.value} : item
+    ))
+  }
+
+
+  
+
+
+
 
   return (
     <div className="custom-node">
       <p>customNodeGW2</p>
       <div className="flex gap-4">
-        <select value={rule} onChange={handleChangeRule}>
+        <select value={currentRule} onChange={handleChangeRule}>
           {data.map((item) => (
             <option key={item.ruleId} value={item.ruleId}>{item.ruleId}</option>
           ))}
         </select>
         <div className="flex items-center justify-center">
           <input
-            type="text"
-            onChange={handleChange}
+            type="number"
+            value={currentColors.red}
+            onChange={handleChangeColor}
+            onBlur={handleBlurColor}
             name="red"
-            className="w-[30px] bg-red-300"
+            className="w-[50px] bg-red-300"
+            // ref={ref}
           />
           <input
-            type="text"
-            onChange={handleChange}
+            type="number"
+            value={currentColors.yellow}
+            onChange={handleChangeColor}
+            onBlur={handleBlurColor}
             name="yellow"
-            className="w-[30px] bg-yellow-200"
+            className="w-[50px] bg-yellow-200"
           />
           <input
-            type="text"
+            type="number"
             name="green"
-            value={colorNum.green}
-            className="w-[30px] bg-green-300"
+            value={green}
+            className="w-[50px] bg-green-300"
           />
         </div>
       </div>

@@ -1,29 +1,25 @@
 import { Handle, Position } from "@xyflow/react";
 import db from "../../../../db.json";
-import { useEffect, useState } from "react";
 
-const CustomNodeGW1 = ({ id, nodes, setNodes, rule, setRule}) => {
+const CustomNodeGW1 = ({ id, nodes, setNodes }) => {
   const data = db.nodes;
 
   const handleDelete = () => {
     setNodes(nodes.filter((item) => item.id !== id));
   };
   const handleChangeRule = (e) => {
-    setRule(e.target.value);
+    setNodes(nodes.map((item) => 
+      item.id === id ? {...item, rule: e.target.value} : item
+    ))
   };
 
-// useEffect(() => {
-  
-// // setNode({...node, rule: rule})
-// // console.log(node);
-
-  
-// }, [rule])
+  const currentNode = nodes.find((item) => item.id === id)
+  const currentRule = currentNode?.rule || ''
 
   return (
     <div className="custom-node">
       <p>customNodeGW1</p>
-      <select value={rule} onChange={handleChangeRule}>
+      <select value={currentRule} onChange={handleChangeRule}>
         {data.map((item) => (
           <option key={item.ruleId} value={item.ruleId}>
             {item.ruleId}

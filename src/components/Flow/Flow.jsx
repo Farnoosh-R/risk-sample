@@ -15,14 +15,20 @@ import CustomEdgesDelete from "./CustomEdges/CustomEdgesDelete/CustomEdgesDelete
 const Flow = () => {
 
 const [rule, setRule] = useState('');
+  const [colors, setColors] = useState([
+    {
+    red: 0,
+    yellow: 0,
+  }
+  ]);
 
 
   const nodeTypes = {
     CustomNodeGW1: (props) => (
-      <CustomNodeGW1 {...props} nodes={nodes} setNodes={setNodes} rule={rule} setRule={setRule}/>
+      <CustomNodeGW1 {...props} nodes={nodes} setNodes={setNodes} />
     ),
     CustomNodeGW2: (props) => (
-      <CustomNodeGW2 {...props} nodes={nodes} setNodes={setNodes}/>
+      <CustomNodeGW2 {...props} nodes={nodes} setNodes={setNodes} />
     ),
   };
   const edgeTypes = {
@@ -31,29 +37,26 @@ const [rule, setRule] = useState('');
     ),
   };
 
-
-
-
   const initialNodes = [
-    {
-      id: "n1",
-      data: { label: "Node 1" },
-      position: { x: 50, y: 0 },
-      color: '',
-      rule: '',
-      type: "CustomNodeGW1",
-    },
-    {
-      id: "n2",
-      data: { label: "Node 2" },
-      position: { x: 50, y: 100 },
-      color: '',
-      rule: '',
-      type: "CustomNodeGW2",
-    },
+    // {
+    //   id: "n1",
+    //   data: { label: "Node 1" },
+    //   position: { x: 50, y: 0 },
+    //   color: '',
+    //   rule: rule,
+    //   type: "CustomNodeGW1",
+    // },
+    // {
+    //   id: "n2",
+    //   data: { label: "Node 2" },
+    //   position: { x: 50, y: 100 },
+    //   color: '',
+    //   rule: rule,
+    //   type: "CustomNodeGW2",
+    // },
   ];
   const initialEdges = [
-    { id: "n1-n2", type: "CustomEdgesDelete", label: "t/f" },
+    // { id: "n1-n2", type: "CustomEdgesDelete", label: "t/f" },
   ];
 
   const [nodes, setNodes] = useState(initialNodes);
@@ -83,7 +86,7 @@ const [rule, setRule] = useState('');
       id: `n${nodes.length + 1}`,
       data: { label: `Node${nodes.length + 1}` },
       position: { x: Math.random() * 200, y: Math.random() * 200 },
-      color: '',
+      // colors: "green",
       rule: rule,
       type: "CustomNodeGW1",
     };
@@ -94,7 +97,7 @@ const [rule, setRule] = useState('');
       id: `n${nodes.length + 1}`,
       data: { label: `Node${nodes.length + 1}` },
       position: { x: Math.random() * 200, y: Math.random() * 200 },
-      color: '',
+      colors: colors,
       rule: rule,
       type: "CustomNodeGW2",
     };
@@ -106,7 +109,7 @@ const [rule, setRule] = useState('');
   }
 
   useEffect(() => {
-    console.log(nodes);
+    console.log('nodes are:', nodes);
     
   })
 
